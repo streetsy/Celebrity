@@ -101,22 +101,22 @@ function currencySymbol(c){return{EUR:'€',GBP:'£',USD:'$',CHF:'CHF '}[c]||c+'
 
 const META0={ship:'Celebrity Infinity',voyage:'Canaries, Madeira & Morocco 2026',startDate:'2026-12-20',cabin:'',deck:''};
 const EMERGENCY0={cabinNumber:'',insuranceProvider:'',insurancePolicyNumber:'',insurancePhone:'',contact1Name:'',contact1Phone:'',contact1Relation:'',contact2Name:'',contact2Phone:'',contact2Relation:'',oceaniaGuestServices:'',notes:''};
-// Itinerary: ports and dates from the cruise line / Mum's phone guide. Times are NOT confirmed - left blank on purpose.
+// Itinerary: ports, dates and times from Celebrity's own itinerary page (saved 13 Dec 2026) and Mum's phone guide. Ports may change - check the daily programme.
 const ITIN0=[
-{day:1,date:'2026-12-20',port:'Barcelona',country:'Spain',arrival:'',departure:'',isSeaDay:false,portNotes:'Embarkation day. Check the boarding time on your Celebrity documents.',phone:'Ship leaves Barcelona: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:1,date:'2026-12-20',port:'Barcelona',country:'Spain',arrival:'',departure:'5:00 PM',isSeaDay:false,portNotes:'Embarkation day. Celebrity says the ship departs promptly at 5:00 pm and recommends arriving at least 2-3 hours early for check-in and boarding.',phone:'Ship leaves Barcelona: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
 {day:2,date:'2026-12-21',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
 {day:3,date:'2026-12-22',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:4,date:'2026-12-23',port:'Lanzarote',country:'Canary Islands, Spain',arrival:'',departure:'',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:5,date:'2026-12-24',port:'Santa Cruz de Tenerife',country:'Canary Islands, Spain',arrival:'',departure:'',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:4,date:'2026-12-23',port:'Lanzarote',country:'Canary Islands, Spain',arrival:'11:00 AM',departure:'8:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:5,date:'2026-12-24',port:'Santa Cruz de Tenerife',country:'Canary Islands, Spain',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
 {day:6,date:'2026-12-25',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:7,date:'2026-12-26',port:'Funchal, Madeira',country:'Portugal',arrival:'',departure:'',isSeaDay:false,portNotes:'Ship stays overnight in Madeira.',phone:'Ship arrives: Airplane OFF. Ship stays the night: keep Airplane OFF.',excursions:[],dining:[],places:[],notes:''},
-{day:8,date:'2026-12-27',port:'Funchal, Madeira',country:'Portugal',arrival:'',departure:'',isSeaDay:false,portNotes:'Second day in Madeira.',phone:'Still Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:7,date:'2026-12-26',port:'Funchal, Madeira',country:'Portugal',arrival:'7:00 AM',departure:'Stays overnight',isSeaDay:false,portNotes:'Ship stays overnight in Madeira (docked Sat 26 Dec 7:00 am to Sun 27 Dec 8:00 pm).',phone:'Ship arrives: Airplane OFF. Ship stays the night: keep Airplane OFF.',excursions:[],dining:[],places:[],notes:''},
+{day:8,date:'2026-12-27',port:'Funchal, Madeira',country:'Portugal',arrival:'Still in port',departure:'8:00 PM',isSeaDay:false,portNotes:'Second day in Madeira. Docked until 8:00 pm.',phone:'Still Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
 {day:9,date:'2026-12-28',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:10,date:'2026-12-29',port:'Casablanca',country:'Morocco',arrival:'',departure:'',isSeaDay:false,portNotes:'',phone:'MOROCCO START - follow the RED page before you go ashore. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:11,date:'2026-12-30',port:'Tangier',country:'Morocco',arrival:'',departure:'',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF (Morocco is still set up). When the ship leaves: MOROCCO END - follow the RED page.',excursions:[],dining:[],places:[],notes:''},
-{day:12,date:'2026-12-31',port:'Málaga',country:'Spain',arrival:'',departure:'',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:10,date:'2026-12-29',port:'Casablanca',country:'Morocco',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'MOROCCO START - follow the RED page before you go ashore. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:11,date:'2026-12-30',port:'Tangier',country:'Morocco',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF (Morocco is still set up). When the ship leaves: MOROCCO END - follow the RED page.',excursions:[],dining:[],places:[],notes:''},
+{day:12,date:'2026-12-31',port:'Málaga',country:'Spain',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
 {day:13,date:'2027-01-01',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:14,date:'2027-01-02',port:'Barcelona',country:'Spain',arrival:'',departure:'',isSeaDay:false,portNotes:'Disembarkation day.',phone:'Ship arrives: Airplane OFF. Home!',excursions:[],dining:[],places:[],notes:''}
+{day:14,date:'2027-01-02',port:'Barcelona',country:'Spain',arrival:'5:00 AM',departure:'',isSeaDay:false,portNotes:'Disembarkation day.',phone:'Ship arrives: Airplane OFF. Home!',excursions:[],dining:[],places:[],notes:''}
 ];
 const DEFAULT_DATA={cruiseNotes:'',expenses:[],emergency:EMERGENCY0,portEdits:{}};
 const CRUISE_CODE='lj3hdwgml8x66z';
