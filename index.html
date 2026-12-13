@@ -103,20 +103,20 @@ const META0={ship:'Celebrity Infinity',voyage:'Canaries, Madeira & Morocco 2026'
 const EMERGENCY0={cabinNumber:'',insuranceProvider:'',insurancePolicyNumber:'',insurancePhone:'',contact1Name:'',contact1Phone:'',contact1Relation:'',contact2Name:'',contact2Phone:'',contact2Relation:'',oceaniaGuestServices:'',notes:''};
 // Itinerary: ports, dates and times from Celebrity's own itinerary page (saved 13 Dec 2026) and Mum's phone guide. Ports may change - check the daily programme.
 const ITIN0=[
-{day:1,date:'2026-12-20',port:'Barcelona',country:'Spain',arrival:'',departure:'5:00 PM',isSeaDay:false,portNotes:'Embarkation day. Celebrity says the ship departs promptly at 5:00 pm and recommends arriving at least 2-3 hours early for check-in and boarding.',phone:'Ship leaves Barcelona: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:2,date:'2026-12-21',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:3,date:'2026-12-22',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:4,date:'2026-12-23',port:'Lanzarote',country:'Canary Islands, Spain',arrival:'11:00 AM',departure:'8:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:5,date:'2026-12-24',port:'Santa Cruz de Tenerife',country:'Canary Islands, Spain',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:6,date:'2026-12-25',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:7,date:'2026-12-26',port:'Funchal, Madeira',country:'Portugal',arrival:'7:00 AM',departure:'Stays overnight',isSeaDay:false,portNotes:'Ship stays overnight in Madeira (docked Sat 26 Dec 7:00 am to Sun 27 Dec 8:00 pm).',phone:'Ship arrives: Airplane OFF. Ship stays the night: keep Airplane OFF.',excursions:[],dining:[],places:[],notes:''},
-{day:8,date:'2026-12-27',port:'Funchal, Madeira',country:'Portugal',arrival:'Still in port',departure:'8:00 PM',isSeaDay:false,portNotes:'Second day in Madeira. Docked until 8:00 pm.',phone:'Still Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:9,date:'2026-12-28',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:10,date:'2026-12-29',port:'Casablanca',country:'Morocco',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'MOROCCO START - follow the RED page before you go ashore. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:11,date:'2026-12-30',port:'Tangier',country:'Morocco',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF (Morocco is still set up). When the ship leaves: MOROCCO END - follow the RED page.',excursions:[],dining:[],places:[],notes:''},
-{day:12,date:'2026-12-31',port:'Málaga',country:'Spain',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:13,date:'2027-01-01',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
-{day:14,date:'2027-01-02',port:'Barcelona',country:'Spain',arrival:'5:00 AM',departure:'',isSeaDay:false,portNotes:'Disembarkation day.',phone:'Ship arrives: Airplane OFF. Home!',excursions:[],dining:[],places:[],notes:''}
+{day:1,phoneArr:'',phoneDep:'🔵 Turn Airplane ON ✈️',date:'2026-12-20',port:'Barcelona',country:'Spain',arrival:'',departure:'5:00 PM',isSeaDay:false,portNotes:'Embarkation day. Celebrity says the ship departs promptly at 5:00 pm and recommends arriving at least 2-3 hours early for check-in and boarding.',phone:'Ship leaves Barcelona: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:2,phoneArr:'🔵 Keep Airplane ON ✈️',phoneDep:'',date:'2026-12-21',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:3,phoneArr:'🔵 Keep Airplane ON ✈️',phoneDep:'',date:'2026-12-22',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:4,phoneArr:'🟢 Turn Airplane OFF ✈️',phoneDep:'🔵 Turn Airplane ON ✈️',date:'2026-12-23',port:'Lanzarote',country:'Canary Islands, Spain',arrival:'11:00 AM',departure:'8:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:5,phoneArr:'🟢 Turn Airplane OFF ✈️',phoneDep:'🔵 Turn Airplane ON ✈️',date:'2026-12-24',port:'Santa Cruz de Tenerife',country:'Canary Islands, Spain',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:6,phoneArr:'🔵 Keep Airplane ON ✈️',phoneDep:'',date:'2026-12-25',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:7,phoneArr:'🟢 Turn Airplane OFF ✈️',phoneDep:'🟢 Keep Airplane OFF ✈️',date:'2026-12-26',port:'Funchal, Madeira',country:'Portugal',arrival:'7:00 AM',departure:'Stays overnight',isSeaDay:false,portNotes:'Ship stays overnight in Madeira (docked Sat 26 Dec 7:00 am to Sun 27 Dec 8:00 pm).',phone:'Ship arrives: Airplane OFF. Ship stays the night: keep Airplane OFF.',excursions:[],dining:[],places:[],notes:''},
+{day:8,phoneArr:'🟢 Keep Airplane OFF ✈️',phoneDep:'🔵 Turn Airplane ON ✈️',date:'2026-12-27',port:'Funchal, Madeira',country:'Portugal',arrival:'Still in port',departure:'8:00 PM',isSeaDay:false,portNotes:'Second day in Madeira. Docked until 8:00 pm.',phone:'Still Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:9,phoneArr:'🔵 Keep Airplane ON ✈️',phoneDep:'',date:'2026-12-28',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:10,phoneArr:'🔴 MOROCCO START: follow the RED page',phoneDep:'🔵 Turn Airplane ON ✈️',date:'2026-12-29',port:'Casablanca',country:'Morocco',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'MOROCCO START - follow the RED page before you go ashore. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:11,phoneArr:'🔴 Turn Airplane OFF ✈️',phoneDep:'🔴 MOROCCO END: follow the RED page',date:'2026-12-30',port:'Tangier',country:'Morocco',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF (Morocco is still set up). When the ship leaves: MOROCCO END - follow the RED page.',excursions:[],dining:[],places:[],notes:''},
+{day:12,phoneArr:'🟢 Turn Airplane OFF ✈️',phoneDep:'🔵 Turn Airplane ON ✈️',date:'2026-12-31',port:'Málaga',country:'Spain',arrival:'8:00 AM',departure:'6:00 PM',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:13,phoneArr:'🔵 Keep Airplane ON ✈️',phoneDep:'',date:'2027-01-01',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:14,phoneArr:'🟢 Turn Airplane OFF ✈️ Home!',phoneDep:'',date:'2027-01-02',port:'Barcelona',country:'Spain',arrival:'5:00 AM',departure:'',isSeaDay:false,portNotes:'Disembarkation day.',phone:'Ship arrives: Airplane OFF. Home!',excursions:[],dining:[],places:[],notes:''}
 ];
 const DEFAULT_DATA={cruiseNotes:'',expenses:[],emergency:EMERGENCY0,portEdits:{}};
 const CRUISE_CODE='lj3hdwgml8x66z';
@@ -301,9 +301,7 @@ function TodayScreen({data,onGoToDay,onOpenGuide}){
   const topPlaces=day.places.slice(0,3);
   return h('div',{className:'main-content'},[
     h('div',{key:'ph',className:'warn-box',style:{background:'#E0F5F9',border:'1px solid #0E7490',color:'#0C2340'}},[
-      h('div',{key:'a',style:{fontWeight:700,marginBottom:4}},'\u{1F4F1} Phone check \u2013 see Mum\'s phone guide'),
-      day.phone&&h('div',{key:'b',style:{marginBottom:6}},day.phone),
-      h('div',{key:'c',style:{marginBottom:8,fontSize:12}},'Every evening when the ship leaves port: Airplane ON. Not sure? Airplane ON, then WhatsApp Michelle.'),
+      h('div',{key:'a',style:{fontWeight:700,marginBottom:8}},'\u{1F4F1} Phone check: see the Airplane lines below, or open Mum\'s phone guide.'),
       h('button',{key:'d',className:'btn btn-teal btn-sm',onClick:onOpenGuide},'Open phone guide')
     ]),
 
@@ -316,10 +314,12 @@ function TodayScreen({data,onGoToDay,onOpenGuide}){
       )
     ]),
 
+    day.isSeaDay&&day.phoneArr&&h('div',{key:'seaph',className:'card',style:{marginBottom:10}},h(PhoneLine,{text:day.phoneArr,onOpen:onOpenGuide})),
+
     !day.isSeaDay&&h('div',{key:'times',className:'card',style:{marginBottom:10}},[
       h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12}},
-        [h('div',{key:'ar'},[h('div',{className:'lbl'},'Arrives'),h('div',{style:{fontWeight:700,color:'#0C2340'}},day.arrival||'—')]),
-         h('div',{key:'dep'},[h('div',{className:'lbl'},'Departs'),h('div',{style:{fontWeight:700,color:'#0C2340'}},day.departure||'—')])]
+        [h('div',{key:'ar'},[h('div',{className:'lbl'},'Arrives'),h('div',{style:{fontWeight:700,color:'#0C2340'}},day.arrival||'—'),h(PhoneLine,{key:'pl',text:day.phoneArr,onOpen:onOpenGuide})]),
+         h('div',{key:'dep'},[h('div',{className:'lbl'},'Departs'),h('div',{style:{fontWeight:700,color:'#0C2340'}},day.departure||'—'),h(PhoneLine,{key:'pl',text:day.phoneDep,onOpen:onOpenGuide})])]
       ),
       day.portNotes&&day.portNotes.includes('TENDER')&&h('div',{key:'t',style:{marginTop:10}},h('span',{className:'tag tag-purple'},'⚓ Tender port'))
     ]),
@@ -357,7 +357,7 @@ function TodayScreen({data,onGoToDay,onOpenGuide}){
   ]);
 }
 
-function DaysScreen({data,savePrivate}){
+function DaysScreen({data,savePrivate,onOpenGuide}){
   const [sel,setSel]=useState(()=>{const t=data.itin.find(d=>d.date===todayStr());return t?t.day:1;});
   const [tab,setTab]=useState('port');
   const [modal,setModal]=useState(null);
@@ -432,13 +432,13 @@ function DaysScreen({data,savePrivate}){
 
       tab==='port'&&h('div',{key:'pt'},
         day.isSeaDay
-          ?h('div',{className:'card',style:{textAlign:'center',padding:28}},[h('div',{style:{fontSize:36,marginBottom:8}},'🌊'),h('div',{style:{fontFamily:'Georgia,serif',fontSize:17,color:'#0C2340',fontWeight:700}},'Day at sea'),h('div',{style:{color:'#6B8099',fontSize:13,marginTop:4}},'Relax and enjoy the ship.')])
+          ?h('div',{className:'card',style:{textAlign:'center',padding:28}},[h('div',{style:{fontSize:36,marginBottom:8}},'🌊'),h('div',{style:{fontFamily:'Georgia,serif',fontSize:17,color:'#0C2340',fontWeight:700}},'Day at sea'),h('div',{style:{color:'#6B8099',fontSize:13,marginTop:4}},'Relax and enjoy the ship.'),h('div',{key:'ph',style:{marginTop:12}},h(PhoneLine,{text:day.phoneArr,onOpen:onOpenGuide}))])
           :h('div',{className:'card'},[
               h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginBottom:day.portNotes?12:0}},
                 [h('div',{key:'po'},[h('div',{className:'lbl'},'Port'),h('div',{style:{fontWeight:700,color:'#0C2340'}},day.port||'—')]),
                  h('div',{key:'co'},[h('div',{className:'lbl'},'Country'),h('div',{style:{fontWeight:600}},day.country||'—')]),
-                 h('div',{key:'ar'},[h('div',{className:'lbl'},'Arrives'),h('div',{style:{fontWeight:600}},day.arrival||'—')]),
-                 h('div',{key:'de'},[h('div',{className:'lbl'},'Departs'),h('div',{style:{fontWeight:600}},day.departure||'—')])]
+                 h('div',{key:'ar'},[h('div',{className:'lbl'},'Arrives'),h('div',{style:{fontWeight:600}},day.arrival||'—'),h(PhoneLine,{key:'pl',text:day.phoneArr,onOpen:onOpenGuide})]),
+                 h('div',{key:'de'},[h('div',{className:'lbl'},'Departs'),h('div',{style:{fontWeight:600}},day.departure||'—'),h(PhoneLine,{key:'pl',text:day.phoneDep,onOpen:onOpenGuide})])]
               ),
               day.portNotes&&h('div',{key:'pn',style:{paddingTop:12,borderTop:'1px solid #EEF3F8',fontSize:13,color:'#374151',lineHeight:1.6,whiteSpace:'pre-line'}},
                 day.portNotes.replace(/^⚠️.*$/mg,'').trim()
@@ -592,6 +592,15 @@ function SettingsScreen({data,online,pending}){
   ]);
 }
 
+
+function PhoneLine({text,onOpen}){
+  if(!text) return null;
+  const c=text.slice(0,2);
+  const bg=c==='\u{1F7E2}'?'#DCFCE7':c==='\u{1F535}'?'#DBEAFE':'#FEE2E2';
+  const fg=c==='\u{1F7E2}'?'#166534':c==='\u{1F535}'?'#1E3A8A':'#7F1D1D';
+  const red=text.indexOf('RED page')>=0;
+  return h('div',{onClick:red?onOpen:undefined,style:{marginTop:6,padding:'6px 9px',borderRadius:7,background:bg,color:fg,fontSize:12,fontWeight:700,lineHeight:1.35,cursor:red?'pointer':'default',textDecoration:red?'underline':'none'}},text);
+}
 // ── PHONE GUIDE (Mum's guide, as supplied) ────────────────────────────────────
 const GUIDE_ROWS=[
  ['20 Dec','Barcelona','–','🔵 Airplane ON'],
@@ -728,7 +737,7 @@ function App({db}){
       ])
     ),
     screen==='today'&&h(TodayScreen,{key:'today',data:dataset,onGoToDay:()=>setScreen('days'),onOpenGuide:()=>setScreen('phone')}),
-    screen==='days'&&h(DaysScreen,{key:'days',data:dataset,savePrivate}),
+    screen==='days'&&h(DaysScreen,{key:'days',data:dataset,savePrivate,onOpenGuide:()=>setScreen('phone')}),
     screen==='phone'&&h(PhoneGuideScreen,{key:'phone'}),
     screen==='notes'&&h(NotesScreen,{key:'notes',data:dataset,savePrivate}),
     screen==='expenses'&&h(ExpensesScreen,{key:'exp',data:dataset,savePrivate}),
