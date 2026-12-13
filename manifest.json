@@ -1,0 +1,10 @@
+{
+  "name": "Celebrity Cruise Planner",
+  "short_name": "Cruise",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0C2340",
+  "theme_color": "#0C2340",
+  "orientation": "portrait-primary"
+}

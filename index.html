@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Celebrity Cruise Planner</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0C2340">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Cruise">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overscroll-behavior:none}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:#F0F4F8;min-height:100vh;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-family:inherit;font-size:14px;color:#1A2B3C;background:#fff;border:1px solid #C8D5E0;border-radius:7px;padding:9px 12px;width:100%;outline:none;-webkit-appearance:none;appearance:none;transition:border 0.15s}
+input:focus,select:focus,textarea:focus{border-color:#2A9BAF;box-shadow:0 0 0 3px rgba(42,155,175,0.12)}
+textarea{resize:vertical;min-height:80px}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B8099' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.btn{font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px;border-radius:8px;border:none;cursor:pointer;transition:all 0.15s;user-select:none}
+.btn:active{transform:scale(0.97)}
+.btn-navy{background:#0C2340;color:#fff}
+.btn-ghost{background:#E8EFF6;color:#1A2B3C}
+.btn-danger{background:#FEE2E2;color:#B91C1C}
+.btn-gold{background:#B8893A;color:#fff}
+.btn-teal{background:#0E7490;color:#fff}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.btn-full{width:100%}
+.lbl{display:block;font-size:11px;font-weight:700;color:#6B8099;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:5px}
+.card{background:#fff;border-radius:10px;border:1px solid #D0DCE8;padding:14px 16px;margin-bottom:10px}
+.tag{display:inline-block;padding:2px 9px;border-radius:4px;font-size:11px;font-weight:700;white-space:nowrap}
+.tag-teal{color:#0E7490;background:#E0F5F9}
+.tag-gold{color:#92610A;background:#FBF3E0}
+.tag-green{color:#166534;background:#DCFCE7}
+.tag-red{color:#B91C1C;background:#FEE2E2}
+.tag-gray{color:#374151;background:#F3F4F6}
+.tag-purple{color:#6D28D9;background:#EDE9FE}
+.overlay{position:fixed;inset:0;background:rgba(10,28,52,0.6);z-index:300;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:600px){.overlay{align-items:center;padding:16px}}
+.modal{background:#fff;border-radius:16px 16px 0 0;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media(min-width:600px){.modal{border-radius:14px;max-height:88vh}}
+.modal-hd{padding:16px 18px 14px;border-bottom:1px solid #E8EFF6;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:1}
+.modal-hd h2{font-family:Georgia,serif;font-size:16px;color:#0C2340;font-weight:700}
+.modal-bd{padding:18px 18px 24px}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{margin-bottom:13px}
+.tab-bar{display:flex;border-bottom:1px solid #D0DCE8;margin-bottom:18px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{background:none;border:none;border-bottom:2px solid transparent;padding:9px 14px;font-size:13px;font-weight:600;color:#6B8099;cursor:pointer;white-space:nowrap;font-family:inherit;transition:all 0.15s;flex-shrink:0}
+.tab-btn.active{color:#B8893A;border-bottom-color:#B8893A}
+.item-card{background:#fff;border-radius:9px;border:1px solid #D0DCE8;padding:13px 14px;margin-bottom:9px}
+.item-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px}
+.item-name{font-weight:700;font-size:14px;color:#0C2340;line-height:1.3}
+.item-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#6B8099;margin:5px 0 2px}
+.item-note{font-size:12px;color:#374151;border-top:1px solid #EEF3F8;padding-top:8px;margin-top:8px;line-height:1.55}
+.item-actions{display:flex;gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid #F0F4F8}
+.empty{text-align:center;padding:40px 20px;color:#6B8099}
+.empty-icon{font-size:40px;margin-bottom:10px}
+.empty-text{font-size:13px;margin-bottom:18px;line-height:1.5}
+.info-box{background:#EEF3F8;border-radius:8px;padding:12px 14px;font-size:13px;color:#374151;line-height:1.6;margin-bottom:14px}
+.info-box a{color:#0C2340;font-weight:600}
+.warn-box{background:#FEF9EC;border:1px solid #F59E0B;border-radius:8px;padding:11px 14px;font-size:13px;color:#92610A;line-height:1.5;margin-bottom:10px}
+.today-section{margin-bottom:18px}
+.today-section-title{font-size:11px;font-weight:700;color:#6B8099;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.today-row{background:#fff;border-radius:8px;border:1px solid #D0DCE8;padding:11px 13px;margin-bottom:7px;font-size:13px;color:#1A2B3C;line-height:1.4}
+.today-row strong{color:#0C2340}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #D0DCE8;display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 2px 6px;border:none;background:none;cursor:pointer;font-size:9px;font-weight:700;color:#6B8099;font-family:inherit;gap:2px;letter-spacing:0.02em;text-transform:uppercase}
+.nav-btn.active{color:#B8893A}
+.nav-icon{font-size:20px;line-height:1}
+.main-content{max-width:900px;margin:0 auto;padding:16px 14px;padding-bottom:calc(env(safe-area-inset-bottom) + 90px)}
+.screen-title{font-family:Georgia,serif;font-size:18px;font-weight:700;color:#0C2340;margin-bottom:16px}
+.code-box{font-family:monospace;font-size:22px;font-weight:700;letter-spacing:0.15em;color:#0C2340;background:#F0F4F8;border:2px dashed #B8893A;border-radius:10px;padding:16px;text-align:center;margin:12px 0}
+.setup-card{background:#fff;border-radius:14px;border:1px solid #D0DCE8;padding:22px 20px;max-width:480px;margin:0 auto}
+.expense-total{background:#FBF5E8;border:1px solid rgba(184,137,58,0.25);border-radius:8px;padding:11px 14px;font-size:13px;margin-bottom:10px}
+.emg-row{margin-bottom:14px}
+.emg-label{font-size:11px;font-weight:700;color:#6B8099;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px}
+.emg-value{font-size:15px;color:#0C2340;font-weight:600;line-height:1.4}
+.emg-empty{color:#9CA3AF;font-style:italic;font-size:13px}
+.countdown-card{background:linear-gradient(135deg,#0C2340,#1A3F6B);border-radius:14px;padding:32px 24px;text-align:center;color:#fff;margin-bottom:18px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="./firebase-app.js"></script>
+<script src="./firebase-firestore.js"></script>
+<script src="./react.js"></script>
+<script src="./react-dom.js"></script>
+<script>
+'use strict';
+const {useState,useEffect,useRef,useCallback,useMemo}=React;
+const h=React.createElement;
+
+function uid(){return Math.random().toString(36).slice(2,9);}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
+function fmtDate(s){if(!s)return'';try{return new Date(s+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}catch{return s;}}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function currencySymbol(c){return{EUR:'€',GBP:'£',USD:'$',CHF:'CHF '}[c]||c+' ';}
+
+const META0={ship:'Celebrity Infinity',voyage:'Canaries, Madeira & Morocco 2026',startDate:'2026-12-20',cabin:'',deck:''};
+const EMERGENCY0={cabinNumber:'',insuranceProvider:'',insurancePolicyNumber:'',insurancePhone:'',contact1Name:'',contact1Phone:'',contact1Relation:'',contact2Name:'',contact2Phone:'',contact2Relation:'',oceaniaGuestServices:'',notes:''};
+// Itinerary: ports and dates from the cruise line / Mum's phone guide. Times are NOT confirmed - left blank on purpose.
+const ITIN0=[
+{day:1,date:'2026-12-20',port:'Barcelona',country:'Spain',arrival:'',departure:'',isSeaDay:false,portNotes:'Embarkation day. Check the boarding time on your Celebrity documents.',phone:'Ship leaves Barcelona: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:2,date:'2026-12-21',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:3,date:'2026-12-22',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:4,date:'2026-12-23',port:'Lanzarote',country:'Canary Islands, Spain',arrival:'',departure:'',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:5,date:'2026-12-24',port:'Santa Cruz de Tenerife',country:'Canary Islands, Spain',arrival:'',departure:'',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:6,date:'2026-12-25',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:7,date:'2026-12-26',port:'Funchal, Madeira',country:'Portugal',arrival:'',departure:'',isSeaDay:false,portNotes:'Ship stays overnight in Madeira.',phone:'Ship arrives: Airplane OFF. Ship stays the night: keep Airplane OFF.',excursions:[],dining:[],places:[],notes:''},
+{day:8,date:'2026-12-27',port:'Funchal, Madeira',country:'Portugal',arrival:'',departure:'',isSeaDay:false,portNotes:'Second day in Madeira.',phone:'Still Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:9,date:'2026-12-28',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:10,date:'2026-12-29',port:'Casablanca',country:'Morocco',arrival:'',departure:'',isSeaDay:false,portNotes:'',phone:'MOROCCO START - follow the RED page before you go ashore. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:11,date:'2026-12-30',port:'Tangier',country:'Morocco',arrival:'',departure:'',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF (Morocco is still set up). When the ship leaves: MOROCCO END - follow the RED page.',excursions:[],dining:[],places:[],notes:''},
+{day:12,date:'2026-12-31',port:'Málaga',country:'Spain',arrival:'',departure:'',isSeaDay:false,portNotes:'',phone:'Ship arrives: Airplane OFF. Ship leaves: Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:13,date:'2027-01-01',port:'',country:'',arrival:'',departure:'',isSeaDay:true,portNotes:'',phone:'At sea: keep Airplane ON.',excursions:[],dining:[],places:[],notes:''},
+{day:14,date:'2027-01-02',port:'Barcelona',country:'Spain',arrival:'',departure:'',isSeaDay:false,portNotes:'Disembarkation day.',phone:'Ship arrives: Airplane OFF. Home!',excursions:[],dining:[],places:[],notes:''}
+];
+const DEFAULT_DATA={cruiseNotes:'',expenses:[],emergency:EMERGENCY0,portEdits:{}};
+const CRUISE_CODE='lj3hdwgml8x66z';
+
+function Fld({label,children}){return h('div',{className:'fld'},[h('label',{key:'l',className:'lbl'},label),children]);}
+function Inp({label,value,onChange,placeholder,type='text',rows,autoComplete}){
+  const el=rows?h('textarea',{value:value||'',onChange:e=>onChange(e.target.value),placeholder,rows}):h('input',{type,value:value||'',onChange:e=>onChange(e.target.value),placeholder,autoComplete:autoComplete||'off'});
+  return label?h(Fld,{label},el):el;
+}
+function Sel({label,value,onChange,opts}){
+  return h(Fld,{label},h('select',{value,onChange:e=>onChange(e.target.value)},opts.map(o=>h('option',{key:o},o))));
+}
+function Modal({title,onClose,onSave,saveLabel,children}){
+  return h('div',{className:'overlay',onClick:e=>{if(e.target===e.currentTarget)onClose();}},
+    h('div',{className:'modal'},[
+      h('div',{key:'hd',className:'modal-hd'},[h('h2',{key:'t'},title),h('button',{key:'x',className:'btn btn-ghost btn-sm',onClick:onClose},'✕')]),
+      h('div',{key:'bd',className:'modal-bd'},[
+        children,
+        onSave&&h('div',{key:'btns',style:{display:'flex',gap:8,marginTop:14}},
+          [h('button',{key:'s',className:'btn btn-navy',onClick:onSave,style:{flex:1}},saveLabel||'Save'),
+           h('button',{key:'c',className:'btn btn-ghost',onClick:onClose},'Cancel')]
+        )
+      ])
+    ])
+  );
+}
+function ICard({children,onEdit,onDelete}){
+  return h('div',{className:'item-card'},[
+    children,
+    h('div',{key:'a',className:'item-actions'},
+      [h('button',{key:'e',className:'btn btn-ghost btn-sm',onClick:onEdit},'✎ Edit'),
+       h('button',{key:'d',className:'btn btn-danger btn-sm',onClick:onDelete},'✕ Remove')]
+    )
+  ]);
+}
+function Empty({icon,text,onAdd,addLabel}){
+  return h('div',{className:'empty'},[
+    h('div',{key:'i',className:'empty-icon'},icon),
+    h('div',{key:'t',className:'empty-text'},text),
+    h('button',{key:'b',className:'btn btn-navy',onClick:onAdd},addLabel)
+  ]);
+}
+function statusTag(s){
+  const map={Booked:'tag-green',Waitlisted:'tag-gold',Considering:'tag-teal',Cancelled:'tag-red'};
+  return h('span',{className:'tag '+(map[s]||'tag-gray')},s);
+}
+
+function MetaModal({meta,onSave,onClose}){
+  const [f,setF]=useState({...meta});
+  const u=k=>v=>setF(p=>({...p,[k]:v}));
+  return h(Modal,{title:'Cruise details',onClose,onSave:()=>onSave(f)},[
+    h(Inp,{key:'v',label:'Voyage name',value:f.voyage,onChange:u('voyage')}),
+    h(Inp,{key:'s',label:'Ship name',value:f.ship,onChange:u('ship')}),
+    h(Inp,{key:'d',label:'Embarkation date',value:f.startDate,onChange:u('startDate'),type:'date'}),
+    h('div',{key:'r',className:'mrow'},[
+      h(Inp,{key:'c',label:'Cabin number',value:f.cabin,onChange:u('cabin')}),
+      h(Inp,{key:'dk',label:'Deck',value:f.deck,onChange:u('deck')})
+    ])
+  ]);
+}
+function PortModal({day,onSave,onClose}){
+  const [f,setF]=useState({port:day.port,country:day.country,date:day.date,arrival:day.arrival,departure:day.departure,isSeaDay:day.isSeaDay||false,portNotes:day.portNotes||''});
+  const u=k=>v=>setF(p=>({...p,[k]:v}));
+  return h(Modal,{title:'Day '+day.day+' — port info',onClose,onSave:()=>onSave(f)},[
+    h('div',{key:'sea',className:'fld'},
+      h('label',{style:{display:'flex',alignItems:'center',gap:8,cursor:'pointer',fontSize:14,fontWeight:600}},
+        [h('input',{key:'cb',type:'checkbox',checked:f.isSeaDay,onChange:e=>setF(p=>({...p,isSeaDay:e.target.checked})),style:{width:18,height:18,accentColor:'#0C2340'}}),'Day at sea']
+      )
+    ),
+    !f.isSeaDay&&h(React.Fragment,{key:'pf'},[
+      h('div',{key:'r0',className:'mrow'},[h(Inp,{key:'p',label:'Port',value:f.port,onChange:u('port')}),h(Inp,{key:'co',label:'Country',value:f.country,onChange:u('country')})]),
+      h(Inp,{key:'dt',label:'Date',value:f.date,onChange:u('date'),type:'date'}),
+      h('div',{key:'td',className:'mrow'},[h(Inp,{key:'a',label:'Arrives',value:f.arrival,onChange:u('arrival')}),h(Inp,{key:'dep',label:'Departs',value:f.departure,onChange:u('departure')})]),
+      h(Inp,{key:'pn',label:'Port notes',value:f.portNotes,onChange:u('portNotes'),rows:4})
+    ])
+  ]);
+}
+function ExModal({init,onSave,onClose}){
+  const [f,setF]=useState({name:'',time:'',duration:'',price:'',operator:'',status:'Booked',notes:'',...(init||{})});
+  const u=k=>v=>setF(p=>({...p,[k]:v}));
+  return h(Modal,{title:init&&init.id?'Edit excursion':'Add excursion',onClose,onSave:()=>onSave(f)},[
+    h(Inp,{key:'n',label:'Excursion name',value:f.name,onChange:u('name'),placeholder:'e.g. City walking tour'}),
+    h('div',{key:'r1',className:'mrow'},[h(Inp,{key:'t',label:'Time',value:f.time,onChange:u('time'),placeholder:'9:00 AM'}),h(Inp,{key:'d',label:'Duration',value:f.duration,onChange:u('duration'),placeholder:'3 hours'})]),
+    h('div',{key:'r2',className:'mrow'},[h(Inp,{key:'p',label:'Price/person',value:f.price,onChange:u('price'),placeholder:'$89'}),h(Sel,{key:'s',label:'Status',value:f.status,onChange:u('status'),opts:['Booked','Waitlisted','Considering','Cancelled']})]),
+    h(Inp,{key:'op',label:'Operator',value:f.operator,onChange:u('operator')}),
+    h(Inp,{key:'nt',label:'Notes',value:f.notes,onChange:u('notes'),rows:3})
+  ]);
+}
+function DiModal({init,onSave,onClose}){
+  const [f,setF]=useState({restaurant:'',time:'',guests:'2',type:'Specialty',confirmation:'',notes:'',...(init||{})});
+  const u=k=>v=>setF(p=>({...p,[k]:v}));
+  return h(Modal,{title:init&&init.id?'Edit reservation':'Add dining reservation',onClose,onSave:()=>onSave(f)},[
+    h(Inp,{key:'n',label:'Restaurant',value:f.restaurant,onChange:u('restaurant')}),
+    h('div',{key:'r1',className:'mrow'},[h(Inp,{key:'t',label:'Time',value:f.time,onChange:u('time'),placeholder:'7:30 PM'}),h(Sel,{key:'tp',label:'Type',value:f.type,onChange:u('type'),opts:['Specialty','Main dining','Buffet','Private','Ashore']})]),
+    h('div',{key:'r2',className:'mrow'},[h(Inp,{key:'g',label:'Guests',value:f.guests,onChange:u('guests')}),h(Inp,{key:'c',label:'Confirmation #',value:f.confirmation,onChange:u('confirmation')})]),
+    h(Inp,{key:'nt',label:'Notes',value:f.notes,onChange:u('notes'),rows:3})
+  ]);
+}
+function PlModal({init,onSave,onClose}){
+  const [f,setF]=useState({name:'',category:'Must see',description:'',tips:'',...(init||{})});
+  const u=k=>v=>setF(p=>({...p,[k]:v}));
+  return h(Modal,{title:init&&init.id?'Edit place':'Add place to explore',onClose,onSave:()=>onSave(f)},[
+    h(Inp,{key:'n',label:'Place / attraction',value:f.name,onChange:u('name')}),
+    h(Sel,{key:'c',label:'Category',value:f.category,onChange:u('category'),opts:['Must see','Beach','Food & drink','Shopping','Cultural','Nature','Historical','Adventure','Hidden gem','Relaxation']}),
+    h(Inp,{key:'d',label:'Description',value:f.description,onChange:u('description'),rows:3}),
+    h(Inp,{key:'t',label:'Tips',value:f.tips,onChange:u('tips')})
+  ]);
+}
+function ExpenseModal({init,onSave,onClose}){
+  const [f,setF]=useState({date:todayStr(),port:'',description:'',amount:'',currency:'EUR',...(init||{})});
+  const u=k=>v=>setF(p=>({...p,[k]:v}));
+  return h(Modal,{title:init&&init.id?'Edit expense':'Add expense',onClose,onSave:()=>onSave({...f,amount:parseFloat(f.amount)||0})},[
+    h('div',{key:'r1',className:'mrow'},[
+      h(Inp,{key:'dt',label:'Date',value:f.date,onChange:u('date'),type:'date'}),
+      h(Sel,{key:'cu',label:'Currency',value:f.currency,onChange:u('currency'),opts:['EUR','GBP','USD','CHF']})
+    ]),
+    h(Inp,{key:'p',label:'Port / location',value:f.port,onChange:u('port'),placeholder:'e.g. Kotor'}),
+    h(Inp,{key:'desc',label:'Description',value:f.description,onChange:u('description'),placeholder:'e.g. Lunch at harbour taverna'}),
+    h(Inp,{key:'amt',label:'Amount',value:f.amount,onChange:u('amount'),placeholder:'0.00',type:'number'})
+  ]);
+}
+function EmergencyModal({emergency,onSave,onClose}){
+  const [f,setF]=useState({...emergency});
+  const u=k=>v=>setF(p=>({...p,[k]:v}));
+  return h(Modal,{title:'Edit emergency info',onClose,onSave:()=>onSave(f)},[
+    h(Inp,{key:'cn',label:'Cabin number',value:f.cabinNumber,onChange:u('cabinNumber')}),
+    h('div',{key:'ins',style:{borderTop:'1px solid #EEF3F8',paddingTop:12,marginTop:4,marginBottom:4}}),
+    h(Inp,{key:'ip',label:'Insurance provider',value:f.insuranceProvider,onChange:u('insuranceProvider')}),
+    h('div',{key:'r1',className:'mrow'},[h(Inp,{key:'ipn',label:'Policy number',value:f.insurancePolicyNumber,onChange:u('insurancePolicyNumber')}),h(Inp,{key:'iph',label:'Emergency phone',value:f.insurancePhone,onChange:u('insurancePhone')})]),
+    h('div',{key:'c1',style:{borderTop:'1px solid #EEF3F8',paddingTop:12,marginTop:4,marginBottom:4}}),
+    h('div',{key:'r2',className:'mrow'},[h(Inp,{key:'c1n',label:'Emergency contact 1 name',value:f.contact1Name,onChange:u('contact1Name')}),h(Inp,{key:'c1r',label:'Relation',value:f.contact1Relation,onChange:u('contact1Relation')})]),
+    h(Inp,{key:'c1p',label:'Contact 1 phone',value:f.contact1Phone,onChange:u('contact1Phone')}),
+    h('div',{key:'r3',className:'mrow'},[h(Inp,{key:'c2n',label:'Emergency contact 2 name',value:f.contact2Name,onChange:u('contact2Name')}),h(Inp,{key:'c2r',label:'Relation',value:f.contact2Relation,onChange:u('contact2Relation')})]),
+    h(Inp,{key:'c2p',label:'Contact 2 phone',value:f.contact2Phone,onChange:u('contact2Phone')}),
+    h('div',{key:'oc',style:{borderTop:'1px solid #EEF3F8',paddingTop:12,marginTop:4,marginBottom:4}}),
+    h(Inp,{key:'og',label:'Ship guest services',value:f.oceaniaGuestServices,onChange:u('oceaniaGuestServices')}),
+    h(Inp,{key:'nt',label:'Other notes',value:f.notes,onChange:u('notes'),rows:3})
+  ]);
+}
+
+function TodayScreen({data,onGoToDay,onOpenGuide}){
+  const today=todayStr();
+  const day=data.itin.find(d=>d.date===today);
+  const startDate=data.itin[0]?.date;
+  const endDate=data.itin[data.itin.length-1]?.date;
+
+  if(today<startDate){
+    const days=Math.ceil((new Date(startDate)-new Date(today))/(1000*60*60*24));
+    return h('div',{className:'main-content'},[
+      h('div',{key:'cd',className:'countdown-card'},[
+        h('div',{style:{fontSize:48,marginBottom:8}},'⚓'),
+        h('div',{style:{fontFamily:'Georgia,serif',fontSize:22,fontWeight:700,marginBottom:6}},data.meta.voyage||'Your Cruise'),
+        h('div',{style:{fontSize:15,opacity:0.75,marginBottom:16}},data.meta.ship||''),
+        h('div',{style:{fontSize:42,fontWeight:700,color:'#C9A45A'}},days),
+        h('div',{style:{fontSize:14,opacity:0.8}},'days until departure')
+      ]),
+      h('div',{key:'sc',className:'card'},[
+        h('div',{className:'lbl'},'Embarkation'),
+        h('div',{style:{fontWeight:700,color:'#0C2340',fontSize:15}},fmtDate(startDate)),
+        h('div',{style:{fontSize:13,color:'#6B8099',marginTop:2}},data.meta.ship+' · '+data.itin[0]?.port)
+      ]),
+      h('button',{key:'gd',className:'btn btn-navy btn-full',onClick:onOpenGuide},'\u{1F4F1} Read Mum\'s phone guide')
+    ]);
+  }
+
+  if(today>endDate){
+    return h('div',{className:'main-content'},
+      h('div',{className:'countdown-card'},[
+        h('div',{style:{fontSize:48,marginBottom:8}},'🥂'),
+        h('div',{style:{fontFamily:'Georgia,serif',fontSize:22,fontWeight:700,marginBottom:6}},'Voyage Complete'),
+        h('div',{style:{fontSize:14,opacity:0.75}},data.meta.voyage)
+      ])
+    );
+  }
+
+  if(!day){
+    return h('div',{className:'main-content'},
+      h('div',{className:'card',style:{textAlign:'center',padding:30,color:'#6B8099'}},'No itinerary entry for today.')
+    );
+  }
+
+  const topPlaces=day.places.slice(0,3);
+  return h('div',{className:'main-content'},[
+    h('div',{key:'ph',className:'warn-box',style:{background:'#E0F5F9',border:'1px solid #0E7490',color:'#0C2340'}},[
+      h('div',{key:'a',style:{fontWeight:700,marginBottom:4}},'\u{1F4F1} Phone check \u2013 see Mum\'s phone guide'),
+      day.phone&&h('div',{key:'b',style:{marginBottom:6}},day.phone),
+      h('div',{key:'c',style:{marginBottom:8,fontSize:12}},'Every evening when the ship leaves port: Airplane ON. Not sure? Airplane ON, then WhatsApp Michelle.'),
+      h('button',{key:'d',className:'btn btn-teal btn-sm',onClick:onOpenGuide},'Open phone guide')
+    ]),
+
+    h('div',{key:'dh',style:{marginBottom:18}},[
+      h('div',{style:{fontSize:11,fontWeight:700,color:'#B8893A',textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:4}},'Today · Day '+day.day),
+      h('div',{style:{fontFamily:'Georgia,serif',fontSize:22,fontWeight:700,color:'#0C2340',lineHeight:1.2}},
+        day.isSeaDay?'Day at Sea 🌊':day.port+(day.country?', '+day.country:'')),
+      day.portNotes&&h('div',{key:'warn',style:{marginTop:8}},
+        day.portNotes.split('\n').filter(l=>l.startsWith('⚠️')).map((l,i)=>h('div',{key:i,className:'warn-box'},l))
+      )
+    ]),
+
+    !day.isSeaDay&&h('div',{key:'times',className:'card',style:{marginBottom:10}},[
+      h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12}},
+        [h('div',{key:'ar'},[h('div',{className:'lbl'},'Arrives'),h('div',{style:{fontWeight:700,color:'#0C2340'}},day.arrival||'—')]),
+         h('div',{key:'dep'},[h('div',{className:'lbl'},'Departs'),h('div',{style:{fontWeight:700,color:'#0C2340'}},day.departure||'—')])]
+      ),
+      day.portNotes&&day.portNotes.includes('TENDER')&&h('div',{key:'t',style:{marginTop:10}},h('span',{className:'tag tag-purple'},'⚓ Tender port'))
+    ]),
+
+    day.excursions.length>0&&h('div',{key:'ex',className:'today-section'},[
+      h('div',{className:'today-section-title'},'Excursions'),
+      ...day.excursions.map(e=>h('div',{key:e.id,className:'today-row'},[
+        h('strong',{},(e.status==='Booked'?'✅ ':'📋 ')+e.name),
+        h('div',{style:{color:'#6B8099',fontSize:12,marginTop:2}},(e.time?e.time:'')+(e.duration?' · '+e.duration:''))
+      ]))
+    ]),
+
+    day.dining.length>0&&h('div',{key:'di',className:'today-section'},[
+      h('div',{className:'today-section-title'},'Dining tonight'),
+      ...day.dining.map(r=>h('div',{key:r.id,className:'today-row'},[
+        h('strong',{},'🍽 '+r.restaurant),
+        h('div',{style:{color:'#6B8099',fontSize:12,marginTop:2}},r.time+(r.guests?' · '+r.guests+' guests':''))
+      ]))
+    ]),
+
+    topPlaces.length>0&&h('div',{key:'pl',className:'today-section'},[
+      h('div',{className:'today-section-title'},'Top picks for today'),
+      ...topPlaces.map(p=>h('div',{key:p.id,className:'today-row'},[
+        h('strong',{},'📍 '+p.name),
+        p.tips&&h('div',{style:{color:'#6B8099',fontSize:12,marginTop:2}},p.tips)
+      ]))
+    ]),
+
+    day.notes&&h('div',{key:'nt',className:'today-section'},[
+      h('div',{className:'today-section-title'},'My notes'),
+      h('div',{className:'today-row'},day.notes)
+    ]),
+
+    h('button',{key:'link',className:'btn btn-ghost btn-full',style:{marginTop:4},onClick:()=>onGoToDay(day.day)},'View full Day '+day.day+' details →')
+  ]);
+}
+
+function DaysScreen({data,savePrivate}){
+  const [sel,setSel]=useState(()=>{const t=data.itin.find(d=>d.date===todayStr());return t?t.day:1;});
+  const [tab,setTab]=useState('port');
+  const [modal,setModal]=useState(null);
+  const day=data.itin.find(d=>d.day===sel)||data.itin[0];
+
+  function saveDayPort(n,u){
+    savePrivate({['portEdits.d'+n]:u});
+  }
+
+  function addPrivateItem(f,item){
+    const currentList = data.privateDayData[sel]?.[f] || [];
+    const arr=[...currentList,{...item,id:uid()}];
+    savePrivate({[`day_${sel}.${f}`]:arr});
+  }
+  function updPrivateItem(f,id,u){
+    const currentList = data.privateDayData[sel]?.[f] || [];
+    const arr=currentList.map(i=>i.id===id?{...i,...u}:i);
+    savePrivate({[`day_${sel}.${f}`]:arr});
+  }
+  function delPrivateItem(f,id){
+    const currentList = data.privateDayData[sel]?.[f] || [];
+    const arr=currentList.filter(i=>i.id!==id);
+    savePrivate({[`day_${sel}.${f}`]:arr});
+  }
+
+  const excursions = data.privateDayData[sel]?.excursions || [];
+  const dining = data.privateDayData[sel]?.dining || [];
+  const places = data.privateDayData[sel]?.places || [];
+  const notes = data.privateDayData[sel]?.notes || '';
+
+  const tabs=[
+    {id:'port',label:'Port'},
+    {id:'excursions',label:'Excursions'+(excursions.length?' ('+excursions.length+')':'')},
+    {id:'dining',label:'Dining'+(dining.length?' ('+dining.length+')':'')},
+    {id:'places',label:'Explorer'},
+    {id:'notes',label:'Notes'}
+  ];
+
+  return h('div',{},[
+    h('div',{key:'track',style:{background:'#0E2949',overflowX:'auto',WebkitOverflowScrolling:'touch',scrollbarWidth:'none'}},
+      h('div',{style:{padding:'11px 16px 13px',display:'flex',alignItems:'center',minWidth:'max-content',gap:0,maxWidth:900,margin:'0 auto'}},
+        data.itin.map((d,i)=>{
+          const active=d.day===sel;
+          const hasData=(data.privateDayData[d.day]?.excursions?.length || 0) + (data.privateDayData[d.day]?.dining?.length || 0) + (data.privateDayData[d.day]?.places?.length || 0) > 0;
+          return h('div',{key:d.day,style:{display:'flex',alignItems:'center'}},[
+            h('div',{onClick:()=>{setSel(d.day);setTab('port');},style:{cursor:'pointer',textAlign:'center',width:48}},[
+              h('div',{key:'c',style:{width:34,height:34,borderRadius:'50%',margin:'0 auto 3px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:12,fontWeight:700,transition:'all 0.2s',background:active?'#C9A45A':hasData?'rgba(201,164,90,0.22)':'rgba(255,255,255,0.07)',border:active?'2px solid #C9A45A':'2px solid rgba(255,255,255,0.15)',color:active?'#0C2340':'#fff'}},d.day),
+              h('div',{key:'p',style:{fontSize:9,color:active?'#C9A45A':'rgba(255,255,255,0.4)',whiteSpace:'nowrap',maxWidth:48,overflow:'hidden',textOverflow:'ellipsis',lineHeight:1.2}},d.isSeaDay?'Sea':d.port||'—')
+            ]),
+            i<12&&h('div',{key:'l',style:{width:12,height:1,background:'rgba(201,164,90,0.18)',flexShrink:0}})
+          ]);
+        })
+      )
+    ),
+
+    h('div',{key:'main',className:'main-content'},[
+      h('div',{key:'dh',style:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:14,gap:8}},[
+        h('div',{key:'dl'},[
+          h('div',{style:{fontFamily:'Georgia,serif',fontSize:18,fontWeight:700,color:'#0C2340',lineHeight:1.25}},
+            'Day '+day.day+(day.isSeaDay?' — Day at sea 🌊':day.port?' — '+day.port+(day.country?', '+day.country:''):' — Port TBD')),
+          h('div',{style:{fontSize:12,color:'#6B8099',marginTop:3}},
+            [day.date&&fmtDate(day.date),day.arrival&&'Arrives '+day.arrival,day.departure&&'Departs '+day.departure].filter(Boolean).join(' · '))
+        ]),
+        h('button',{key:'ep',className:'btn btn-ghost btn-sm',onClick:()=>setModal({t:'port'})},'✎ Edit Port')
+      ]),
+
+      day.portNotes&&day.portNotes.includes('⚠️')&&h('div',{key:'warn',className:'warn-box'},
+        day.portNotes.split('\n').filter(l=>l.startsWith('⚠️')).join('\n')
+      ),
+
+      h('div',{key:'tabs',className:'tab-bar'},tabs.map(t=>h('button',{key:t.id,className:'tab-btn'+(tab===t.id?' active':''),onClick:()=>setTab(t.id)},t.label))),
+
+      tab==='port'&&h('div',{key:'pt'},
+        day.isSeaDay
+          ?h('div',{className:'card',style:{textAlign:'center',padding:28}},[h('div',{style:{fontSize:36,marginBottom:8}},'🌊'),h('div',{style:{fontFamily:'Georgia,serif',fontSize:17,color:'#0C2340',fontWeight:700}},'Day at sea'),h('div',{style:{color:'#6B8099',fontSize:13,marginTop:4}},'Relax and enjoy the ship.')])
+          :h('div',{className:'card'},[
+              h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginBottom:day.portNotes?12:0}},
+                [h('div',{key:'po'},[h('div',{className:'lbl'},'Port'),h('div',{style:{fontWeight:700,color:'#0C2340'}},day.port||'—')]),
+                 h('div',{key:'co'},[h('div',{className:'lbl'},'Country'),h('div',{style:{fontWeight:600}},day.country||'—')]),
+                 h('div',{key:'ar'},[h('div',{className:'lbl'},'Arrives'),h('div',{style:{fontWeight:600}},day.arrival||'—')]),
+                 h('div',{key:'de'},[h('div',{className:'lbl'},'Departs'),h('div',{style:{fontWeight:600}},day.departure||'—')])]
+              ),
+              day.portNotes&&h('div',{key:'pn',style:{paddingTop:12,borderTop:'1px solid #EEF3F8',fontSize:13,color:'#374151',lineHeight:1.6,whiteSpace:'pre-line'}},
+                day.portNotes.replace(/^⚠️.*$/mg,'').trim()
+              )
+            ])
+      ),
+
+      tab==='excursions'&&h('div',{key:'ext'},
+        excursions.length===0
+          ?h(Empty,{icon:'🗺',text:'No excursions added for this day.',onAdd:()=>setModal({t:'ex'}),addLabel:'+ Add excursion'})
+          :[...excursions.map(ex=>h(ICard,{key:ex.id,onEdit:()=>setModal({t:'ex',d:ex}),onDelete:()=>delPrivateItem('excursions',ex.id)},
+              [h('div',{key:'hd',className:'item-hd'},[h('div',{key:'n',className:'item-name'},ex.name),ex.status&&statusTag(ex.status)]),
+               h('div',{key:'m',className:'item-meta'},[ex.time&&h('span',{key:'t'},'🕐 '+ex.time),ex.duration&&h('span',{key:'d'},'⏱ '+ex.duration),ex.price&&h('span',{key:'p'},'💰 '+ex.price),ex.operator&&h('span',{key:'o'},'🏢 '+ex.operator)]),
+               ex.notes&&h('div',{key:'nt',className:'item-note'},ex.notes)]
+            )),
+           h('button',{key:'add',className:'btn btn-navy btn-full',style:{marginTop:4},onClick:()=>setModal({t:'ex'})},'+ Add another excursion')]
+      ),
+
+      tab==='dining'&&h('div',{key:'dit'},
+        dining.length===0
+          ?h(Empty,{icon:'🍽',text:'No dining reservations for this day.',onAdd:()=>setModal({t:'di'}),addLabel:'+ Add reservation'})
+          :[...dining.map(r=>h(ICard,{key:r.id,onEdit:()=>setModal({t:'di',d:r}),onDelete:()=>delPrivateItem('dining',r.id)},
+              [h('div',{key:'hd',className:'item-hd'},[h('div',{key:'n',className:'item-name'},r.restaurant),r.type&&h('span',{key:'tp',className:'tag tag-gold'},r.type)]),
+               h('div',{key:'m',className:'item-meta'},[r.time&&h('span',{key:'t'},'🕐 '+r.time),r.guests&&h('span',{key:'g'},'👥 '+r.guests+' guests'),r.confirmation&&h('span',{key:'c'},'🔖 '+r.confirmation)]),
+               r.notes&&h('div',{key:'nt',className:'item-note'},r.notes)]
+            )),
+           h('button',{key:'add',className:'btn btn-navy btn-full',style:{marginTop:4},onClick:()=>setModal({t:'di'})},'+ Add another reservation')]
+      ),
+
+      tab==='places'&&h('div',{key:'plt'},
+        places.length===0
+          ?h(Empty,{icon:'🧭',text:'No places to explore added yet.',onAdd:()=>setModal({t:'pl'}),addLabel:'+ Add a place'})
+          :[...places.map(p=>h(ICard,{key:p.id,onEdit:()=>setModal({t:'pl',d:p}),onDelete:()=>delPrivateItem('places',p.id)},
+              [h('div',{key:'hd',className:'item-hd'},[h('div',{key:'n',className:'item-name'},p.name),p.category&&h('span',{key:'c',className:'tag tag-teal'},p.category)]),
+               p.description&&h('div',{style:{fontSize:13,color:'#374151',marginTop:4,lineHeight:1.5}},p.description),
+               p.tips&&h('div',{style:{fontSize:12,color:'#6B8099',fontStyle:'italic',borderTop:'1px solid #EEF3F8',paddingTop:7,marginTop:7}},'💡 '+p.tips)]
+            )),
+           h('button',{key:'add',className:'btn btn-navy btn-full',style:{marginTop:4},onClick:()=>setModal({t:'pl'})},'+ Add another place')]
+      ),
+
+      tab==='notes'&&h('div',{key:'not',className:'card'},[
+        h('label',{key:'l',className:'lbl'},'Day notes'),
+        h('textarea',{key:'ta',value:notes,rows:12,onChange:e=>savePrivate({[`day_${sel}.notes`]:e.target.value}),placeholder:'Jot down reminders, tips, what to pack…'})
+      ])
+    ]),
+
+    modal?.t==='port'&&h(PortModal,{key:'pm',day,onSave:u=>{saveDayPort(sel,u);setModal(null);},onClose:()=>setModal(null)}),
+    modal?.t==='ex'&&h(ExModal,{key:'em',init:modal.d,onSave:u=>{modal.d?updPrivateItem('excursions',modal.d.id,u):addPrivateItem('excursions',u);setModal(null);},onClose:()=>setModal(null)}),
+    modal?.t==='di'&&h(DiModal,{key:'dm',init:modal.d,onSave:u=>{modal.d?updPrivateItem('dining',modal.d.id,u):addPrivateItem('dining',u);setModal(null);},onClose:()=>setModal(null)}),
+    modal?.t==='pl'&&h(PlModal,{key:'plm',init:modal.d,onSave:u=>{modal.d?updPrivateItem('places',modal.d.id,u):addPrivateItem('places',u);setModal(null);},onClose:()=>setModal(null)})
+  ]);
+}
+
+function NotesScreen({data,savePrivate}){
+  return h('div',{className:'main-content'},[
+    h('div',{key:'t',className:'screen-title'},'📝 Cruise Notes'),
+    h('div',{key:'hint',className:'info-box'},'Write anything you like here. Tip: tap the microphone on the iPhone keyboard to dictate. If you are offline it is saved on your phone and syncs by itself when you are back online.'),
+    h('textarea',{key:'ta',value:data.cruiseNotes||'',rows:20,onChange:e=>savePrivate({cruiseNotes:e.target.value}),placeholder:'Add anything cruise-wide here…',style:{fontSize:14,lineHeight:1.6}})
+  ]);
+}
+
+function ExpensesScreen({data,savePrivate}){
+  const [modal,setModal]=useState(null);
+  const expenses=data.expenses||[];
+
+  function addEx(item){savePrivate({expenses:[...expenses,{...item,id:uid()}]});}
+  function updEx(id,u){savePrivate({expenses:expenses.map(e=>e.id===id?{...e,...u}:e)});}
+  function delEx(id){savePrivate({expenses:expenses.filter(e=>e.id!==id)});}
+
+  const totals=expenses.reduce((acc,e)=>{acc[e.currency]=(acc[e.currency]||0)+e.amount;return acc;},{});
+
+  return h('div',{className:'main-content'},[
+    h('div',{key:'hd',style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}},[
+      h('div',{key:'t',className:'screen-title',style:{marginBottom:0}},'💶 Expenses'),
+      h('button',{key:'add',className:'btn btn-navy btn-sm',onClick:()=>setModal({t:'add'})},'+ Add')
+    ]),
+
+    Object.keys(totals).length>0&&h('div',{key:'tot',className:'expense-total'},[
+      h('div',{style:{fontSize:11,fontWeight:700,color:'#92610A',textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:6}},'Cruise total'),
+      ...Object.entries(totals).map(([c,v])=>h('div',{key:c,style:{fontSize:16,fontWeight:700,color:'#0C2340'}},currencySymbol(c)+v.toFixed(2)))
+    ]),
+
+    expenses.length===0
+      ?h(Empty,{icon:'💶',text:'No expenses logged yet.',onAdd:()=>setModal({t:'add'}),addLabel:'+ Add first expense'})
+      :h('div',{key:'list'},expenses.slice().reverse().map(e=>
+          h(ICard,{key:e.id,onEdit:()=>setModal({t:'edit',d:e}),onDelete:()=>delEx(e.id)},
+            [h('div',{key:'hd',className:'item-hd'},[
+               h('div',{key:'n',className:'item-name'},e.description||'Expense'),
+               h('div',{key:'amt',style:{fontWeight:700,color:'#B8893A',fontSize:15,flexShrink:0}},currencySymbol(e.currency)+parseFloat(e.amount||0).toFixed(2))
+             ]),
+             h('div',{key:'m',className:'item-meta'},[e.date&&h('span',{key:'d'},fmtDate(e.date)),e.port&&h('span',{key:'p'},'📍 '+e.port)])]
+          )
+        )
+      ),
+
+    modal&&h(ExpenseModal,{key:'em',init:modal.d,onSave:u=>{modal.d?updEx(modal.d.id,u):addEx(u);setModal(null);},onClose:()=>setModal(null)})
+  ]);
+}
+
+// ── EMERGENCY SCREEN ──────────────────────────────────────────────────────────
+function EmergencyScreen({data,savePrivate}){
+  const [modal,setModal]=useState(false);
+  const e=data.emergency||EMERGENCY0;
+  function row(label,value){
+    return h('div',{key:label,className:'emg-row'},[
+      h('div',{className:'emg-label'},label),
+      h('div',{className:value?'emg-value':'emg-empty'},value||'Not set — tap Edit to add')
+    ]);
+  }
+  return h('div',{className:'main-content'},[
+    h('div',{key:'hd',style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}},[
+      h('div',{key:'t',className:'screen-title',style:{marginBottom:0}},'🆘 Emergency Info'),
+      h('button',{key:'ed',className:'btn btn-navy btn-sm',onClick:()=>setModal(true)},'✎ Edit')
+    ]),
+    h('div',{key:'note',className:'warn-box'},'This information is available offline. Keep it up to date before departure.'),
+    h('div',{key:'cabin',className:'card'},[
+      h('div',{style:{fontSize:11,fontWeight:700,color:'#6B8099',textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:10}},'Ship'),
+      row('Cabin number',e.cabinNumber),
+      row('Ship guest services',e.oceaniaGuestServices)
+    ]),
+    h('div',{key:'ins',className:'card'},[
+      h('div',{style:{fontSize:11,fontWeight:700,color:'#6B8099',textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:10}},'Travel insurance'),
+      row('Provider',e.insuranceProvider),
+      row('Policy number',e.insurancePolicyNumber),
+      row('Emergency phone',e.insurancePhone)
+    ]),
+    h('div',{key:'c1',className:'card'},[
+      h('div',{style:{fontSize:11,fontWeight:700,color:'#6B8099',textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:10}},'Emergency contacts'),
+      e.contact1Name&&row(e.contact1Relation||'Contact 1',e.contact1Name+(e.contact1Phone?' · '+e.contact1Phone:'')),
+      e.contact2Name&&row(e.contact2Relation||'Contact 2',e.contact2Name+(e.contact2Phone?' · '+e.contact2Phone:'')),
+      !e.contact1Name&&!e.contact2Name&&h('div',{className:'emg-empty'},'No contacts set — tap Edit to add')
+    ]),
+    e.notes&&h('div',{key:'nt',className:'card'},[h('div',{className:'lbl'},'Notes'),h('div',{style:{fontSize:13,color:'#374151',lineHeight:1.6,whiteSpace:'pre-line'}},e.notes)]),
+    modal&&h(EmergencyModal,{key:'em',emergency:e,onSave:u=>{savePrivate({emergency:u});setModal(false);},onClose:()=>setModal(false)})
+  ]);
+}
+
+
+function SettingsScreen({data,online,pending}){
+  return h('div',{className:'main-content'},[
+    h('div',{key:'t',className:'screen-title'},'\u2699\uFE0F Settings'),
+    h('div',{key:'meta',className:'card'},[
+      h('div',{style:{fontSize:13,color:'#374151',lineHeight:1.8}},
+        [data.meta.voyage, data.meta.ship, data.meta.startDate && 'Departs '+fmtDate(data.meta.startDate)].filter(Boolean).join(' \u00B7 '))
+    ]),
+    h('div',{key:'st',className:'card'},[
+      h('div',{className:'lbl'},'Sync status'),
+      h('div',{style:{fontSize:14,color:'#0C2340',fontWeight:600}},(online?'Online':'Offline')+(pending?' \u2013 changes waiting to sync':' \u2013 everything saved')),
+      h('div',{style:{fontSize:12,color:'#6B8099',marginTop:6,lineHeight:1.5}},'Anything you write while offline is kept on this device and syncs automatically when the internet is back.')
+    ])
+  ]);
+}
+
+// ── PHONE GUIDE (Mum's guide, as supplied) ────────────────────────────────────
+const GUIDE_ROWS=[
+ ['20 Dec','Barcelona','–','🔵 Airplane ON'],
+ ['21–22 Dec','At sea','🔵 Keep Airplane ON',''],
+ ['23 Dec','Lanzarote','🟢 Airplane OFF','🔵 Airplane ON'],
+ ['24 Dec','Tenerife','🟢 Airplane OFF','🔵 Airplane ON'],
+ ['25 Dec','At sea','🔵 Keep Airplane ON',''],
+ ['26 Dec','Madeira','🟢 Airplane OFF','Ship stays the night. Keep Airplane OFF.'],
+ ['27 Dec','Madeira','Still OFF','🔵 Airplane ON'],
+ ['28 Dec','At sea','🔵 Keep Airplane ON',''],
+ ['29 Dec','Casablanca','🔴 MOROCCO START (see RED page)','🔵 Airplane ON'],
+ ['30 Dec','Tangier','🔴 Airplane OFF','🔴 MOROCCO END (see RED page)'],
+ ['31 Dec','Málaga','🟢 Airplane OFF','🔵 Airplane ON'],
+ ['1 Jan','At sea','🔵 Keep Airplane ON',''],
+ ['2 Jan','Barcelona','🟢 Airplane OFF. Home!','']
+];
+function PhoneGuideScreen(){
+  const p=(t,k,s)=>h('div',{key:k,style:Object.assign({fontSize:14,lineHeight:1.55,color:'#1A2B3C',marginBottom:8},s||{})},t);
+  return h('div',{className:'main-content'},[
+    h('div',{key:'t',className:'screen-title'},'📱 Mum\'s phone guide for the cruise'),
+    p('Your phone works as normal everywhere on land. Just remember: ship moving = Airplane ON. In Morocco, also follow the RED page.','a',{fontWeight:600}),
+    h('div',{key:'blue',className:'card'},[
+      p('🔵 Ship moving = Airplane ON','b0',{fontWeight:700,color:'#0C2340'}),
+      p('Ship leaves port, or a day at sea: Airplane ON. Use WhatsApp on the ship\'s Wi‑Fi.','b1'),
+      p('Ship in port: Airplane OFF. Use your phone as normal.','b2'),
+      p('How: swipe up from the bottom of the screen and tap the plane.','b3'),
+      p('Plane orange = ON. The Wi‑Fi symbol next to it should be blue. If it is grey, tap it.','b4'),
+      p('Plane grey = OFF.','b5')
+    ]),
+    h('div',{key:'tbl',className:'card',style:{padding:0,overflow:'hidden'}},
+      h('table',{style:{width:'100%',borderCollapse:'collapse',fontSize:13}},[
+        h('thead',{key:'h'},h('tr',{style:{background:'#0C2340',color:'#fff',textAlign:'left'}},['Date','Where','Ship arrives','Ship leaves'].map(x=>h('th',{key:x,style:{padding:'8px 8px',fontSize:11}},x)))),
+        h('tbody',{key:'b'},GUIDE_ROWS.map((r,i)=>h('tr',{key:i,style:{borderTop:'1px solid #E8EFF6',verticalAlign:'top'}},r.map((c,j)=>h('td',{key:j,style:{padding:'8px 8px',fontWeight:j===0?700:400}},c)))))
+      ])
+    ),
+    p('Every evening when the ship leaves port: Airplane ON.','ev',{fontWeight:700}),
+    h('div',{key:'red',className:'warn-box',style:{background:'#FEE2E2',border:'1px solid #B91C1C',color:'#7F1D1D'}},[
+      p('🔴 MOROCCO ONLY – 29 and 30 December','r0',{fontWeight:700,color:'#7F1D1D'}),
+      p('In Morocco your normal O2 SIM costs a lot of money. Turn it OFF and use the Morocco SIM.','r1',{color:'#7F1D1D'}),
+      p('Tue 29 Dec, Casablanca, before you go ashore: MOROCCO START','r2',{fontWeight:700,color:'#7F1D1D'}),
+      h('ol',{key:'ol1',style:{marginLeft:20,marginBottom:8,lineHeight:1.7}},[
+        'Settings → Mobile Data.','Tap O2 → Turn On This Line → OFF (grey). Tap Back.','Tap Morocco → Turn On This Line → ON (green). Tap Back.','At the top, Mobile Data should say Morocco. If not, tap it and choose Morocco.','Airplane OFF.'
+      ].map((x,i)=>h('li',{key:i},x))),
+      p('In Morocco use WhatsApp only. No normal calls or texts.','r3',{color:'#7F1D1D'}),
+      p('Tue 29 Dec, evening, ship leaves Casablanca: Airplane ON.','r4',{color:'#7F1D1D'}),
+      p('Wed 30 Dec, ship arrives in Tangier: Airplane OFF. Morocco is still set up, so nothing else to do.','r5',{color:'#7F1D1D'}),
+      p('Wed 30 Dec, when the ship leaves Tangier: MOROCCO END','r6',{fontWeight:700,color:'#7F1D1D'}),
+      h('ol',{key:'ol2',style:{marginLeft:20,marginBottom:4,lineHeight:1.7}},[
+        'Settings → Mobile Data.','Tap Morocco → Turn On This Line → OFF (grey). Tap Back.','Tap O2 → Turn On This Line → ON (green). Tap Back.','At the top, Mobile Data should say O2. If not, tap it and choose O2.','Airplane ON.'
+      ].map((x,i)=>h('li',{key:i},x)))
+    ]),
+    h('div',{key:'nsw',className:'info-box',style:{fontWeight:700}},'Not sure what to do? Turn Airplane ON. That never costs money. Then WhatsApp Michelle.')
+  ]);
+}
+
+// ── MAIN APP ──────────────────────────────────────────────────────────────────
+function expandDotted(fields){
+  const out={};
+  Object.keys(fields).forEach(k=>{
+    const parts=k.split('.');let o=out;
+    parts.forEach((p,i)=>{ if(i===parts.length-1){o[p]=fields[k];} else {o[p]=o[p]||{};o=o[p];} });
+  });
+  return out;
+}
+function App({db}){
+  const [store,setStore]=useState(null);
+  const [pending,setPending]=useState(false);
+  const [online,setOnline]=useState(navigator.onLine);
+  const [screen,setScreen]=useState('today');
+  const [modal,setModal]=useState(null);
+  const docRef=useRef(db.collection('cruises').doc(CRUISE_CODE));
+  const existsRef=useRef(false);
+
+  useEffect(()=>{
+    const on=()=>setOnline(true), off=()=>setOnline(false);
+    window.addEventListener('online',on);window.addEventListener('offline',off);
+    return ()=>{window.removeEventListener('online',on);window.removeEventListener('offline',off);};
+  },[]);
+
+  useEffect(()=>{
+    return docRef.current.onSnapshot({includeMetadataChanges:true},snap=>{
+      setPending(snap.metadata.hasPendingWrites);
+      existsRef.current=snap.exists;
+      if(snap.exists){
+        setStore({...DEFAULT_DATA,...snap.data()});
+      } else {
+        // Only create the document when the answer came from the server (never from an empty offline cache)
+        if(!snap.metadata.fromCache){ docRef.current.set(DEFAULT_DATA).catch(console.error); }
+        setStore(prev=>prev||DEFAULT_DATA);
+      }
+    },err=>console.error('Firestore listener error:',err));
+  },[]);
+
+  const savePrivate=useCallback(fields=>{
+    const viaSet=()=>docRef.current.set(expandDotted(fields),{merge:true}).catch(e=>console.error('Save error:',e));
+    if(existsRef.current){ docRef.current.update(fields).catch(viaSet); } else { viaSet(); }
+  },[]);
+
+  if(!store){
+    return h('div',{style:{display:'flex',alignItems:'center',justifyContent:'center',height:'100vh',background:'#0C2340'}},
+      h('div',{style:{color:'#C9A45A',fontFamily:'Georgia,serif',fontSize:18}},'\u2693 Loading your voyage\u2026'));
+  }
+
+  const itin=ITIN0.map(d=>{
+    const e=(store.portEdits||{})['d'+d.day]||{};
+    const p=store['day_'+d.day]||{};
+    return {...d,...e,
+      excursions:p.excursions||[],dining:p.dining||[],
+      places:(p.places&&p.places.length)?p.places:d.places,
+      notes:p.notes||''};
+  });
+  const privateDayData={};
+  itin.forEach(d=>{privateDayData[d.day]={excursions:d.excursions,dining:d.dining,places:d.places,notes:d.notes};});
+  const dataset={meta:META0,itin,privateDayData,cruiseNotes:store.cruiseNotes,expenses:store.expenses||[],emergency:store.emergency||EMERGENCY0};
+
+  const navItems=[
+    {id:'today',icon:'\u{1F305}',label:'Today'},
+    {id:'days',icon:'\u{1F4C5}',label:'Days'},
+    {id:'phone',icon:'\u{1F4F1}',label:'Phone'},
+    {id:'notes',icon:'\u{1F4DD}',label:'Notes'},
+    {id:'expenses',icon:'\u{1F4B6}',label:'Expenses'},
+    {id:'emergency',icon:'\u{1F198}',label:'Emergency'}
+  ];
+  const status=(online?'Online':'Offline')+(pending?' \u00B7 waiting to sync':'');
+
+  return h('div',{},[
+    h('div',{key:'hd',style:{background:'#0C2340',paddingTop:'env(safe-area-inset-top)',position:'sticky',top:0,zIndex:50}},
+      h('div',{style:{padding:'12px 16px 10px',maxWidth:900,margin:'0 auto',display:'flex',justifyContent:'space-between',alignItems:'center'}},[
+        h('div',{key:'l'},[
+          h('div',{style:{fontFamily:'Georgia,serif',fontSize:18,fontWeight:700,color:'#C9A45A',lineHeight:1.2}},'\u2693 '+META0.voyage),
+          h('div',{style:{fontSize:11,color:'rgba(255,255,255,0.6)',marginTop:1}},[META0.ship,status].join(' \u00B7 '))
+        ]),
+        h('button',{key:'r',className:'btn btn-sm',onClick:()=>setScreen('settings'),style:{background:'rgba(255,255,255,0.08)',color:'rgba(255,255,255,0.7)',border:'1px solid rgba(255,255,255,0.15)',padding:'6px 10px'}},'\u2699\uFE0F')
+      ])
+    ),
+    screen==='today'&&h(TodayScreen,{key:'today',data:dataset,onGoToDay:()=>setScreen('days'),onOpenGuide:()=>setScreen('phone')}),
+    screen==='days'&&h(DaysScreen,{key:'days',data:dataset,savePrivate}),
+    screen==='phone'&&h(PhoneGuideScreen,{key:'phone'}),
+    screen==='notes'&&h(NotesScreen,{key:'notes',data:dataset,savePrivate}),
+    screen==='expenses'&&h(ExpensesScreen,{key:'exp',data:dataset,savePrivate}),
+    screen==='emergency'&&h(EmergencyScreen,{key:'emg',data:dataset,savePrivate}),
+    screen==='settings'&&h(SettingsScreen,{key:'set',data:dataset,online,pending}),
+    h('div',{key:'nav',className:'bottom-nav'},
+      navItems.map(n=>h('button',{key:n.id,className:'nav-btn'+(screen===n.id?' active':''),onClick:()=>setScreen(n.id)},
+        [h('span',{key:'i',className:'nav-icon'},n.icon),h('span',{key:'l'},n.label)])))
+  ]);
+}
+
+// ── BOOT ──────────────────────────────────────────────────────────────────────
+const baseFirebaseConfig = {
+  "apiKey": "AIzaSyBoRt5vY52HdJoOJwfV3tiKqmTE5E-qbcg",
+  "authDomain": "oc-cruise.firebaseapp.com",
+  "projectId": "oc-cruise",
+  "storageBucket": "oc-cruise.firebasestorage.app",
+  "messagingSenderId": "403343103551",
+  "appId": "1:403343103551:web:6ecd37ea8abd9196d88a8a"
+};
+
+
+function start(){
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(baseFirebaseConfig);
+    const db=firebase.firestore();
+    db.enablePersistence({synchronizeTabs:true}).catch(e=>{
+      if(e.code!=='failed-precondition'&&e.code!=='unimplemented')console.warn('Offline Sync:',e);
+    });
+    ReactDOM.createRoot(document.getElementById('app')).render(h(App,{db}));
+  }catch(e){
+    console.error('Startup failed:',e);
+    document.getElementById('app').textContent='Could not start the planner: '+e.message;
+  }
+}
+start();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('SW:',e));
+  });
+}
+</script>
+</body>
+</html>
