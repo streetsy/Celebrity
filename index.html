@@ -639,17 +639,25 @@ function PhoneGuideScreen(){
     p('Every evening when the ship leaves port: Airplane ON.','ev',{fontWeight:700}),
     h('div',{key:'red',className:'warn-box',style:{background:'#FEE2E2',border:'1px solid #B91C1C',color:'#7F1D1D'}},[
       p('🔴 MOROCCO ONLY – 29 and 30 December','r0',{fontWeight:700,color:'#7F1D1D'}),
-      p('In Morocco your normal O2 SIM costs a lot of money. Turn it OFF and use the Morocco SIM.','r1',{color:'#7F1D1D'}),
+      p('In Morocco your normal SIM (called “Primary” on your phone) costs a lot of money. Turn it OFF and use the Morocco SIM.','r1',{color:'#7F1D1D'}),
       p('Tue 29 Dec, Casablanca, before you go ashore: MOROCCO START','r2',{fontWeight:700,color:'#7F1D1D'}),
       h('ol',{key:'ol1',style:{marginLeft:20,marginBottom:8,lineHeight:1.7}},[
-        'Settings → Mobile Data.','Tap O2 → Turn On This Line → OFF (grey). Tap Back.','Tap Morocco → Turn On This Line → ON (green). Tap Back.','At the top, Mobile Data should say Morocco. If not, tap it and choose Morocco.','Airplane OFF.'
+        'Open Settings → tap Mobile Service.',
+        'Under SIMs, tap Primary (+34 6...). The page that opens says Movistar at the top. Switch Turn On This Line OFF (grey). Tap Back.',
+        'Under SIMs, tap Used as “Morocco” → switch Turn On This Line ON (green). Tap Back.',
+        'Tap Mobile Data (at the top) → tap Morocco so it has the tick. Tap Back.',
+        'Tap Back to Settings → switch Airplane Mode OFF.'
       ].map((x,i)=>h('li',{key:i},x))),
       p('In Morocco use WhatsApp only. No normal calls or texts.','r3',{color:'#7F1D1D'}),
       p('Tue 29 Dec, evening, ship leaves Casablanca: Airplane ON.','r4',{color:'#7F1D1D'}),
       p('Wed 30 Dec, ship arrives in Tangier: Airplane OFF. Morocco is still set up, so nothing else to do.','r5',{color:'#7F1D1D'}),
       p('Wed 30 Dec, when the ship leaves Tangier: MOROCCO END','r6',{fontWeight:700,color:'#7F1D1D'}),
       h('ol',{key:'ol2',style:{marginLeft:20,marginBottom:4,lineHeight:1.7}},[
-        'Settings → Mobile Data.','Tap Morocco → Turn On This Line → OFF (grey). Tap Back.','Tap O2 → Turn On This Line → ON (green). Tap Back.','At the top, Mobile Data should say O2. If not, tap it and choose O2.','Airplane ON.'
+        'Open Settings → tap Mobile Service.',
+        'Under SIMs, tap Used as “Morocco” → switch Turn On This Line OFF (grey). Tap Back.',
+        'Under SIMs, tap Primary (+34 6...) → switch Turn On This Line ON (green). Tap Back.',
+        'Tap Mobile Data (at the top) → tap Primary so it has the tick. Tap Back.',
+        'Tap Back to Settings → switch Airplane Mode ON. Check Wi‑Fi still shows the ship’s network.'
       ].map((x,i)=>h('li',{key:i},x)))
     ]),
     h('div',{key:'nsw',className:'info-box',style:{fontWeight:700}},'Not sure what to do? Turn Airplane ON. That never costs money. Then WhatsApp Michelle.')
